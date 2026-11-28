@@ -9,6 +9,15 @@ theorem Nat.sum_three_squares_iff {n : ℕ} :
 
 `#print axioms Nat.sum_three_squares_iff` reports only `propext`, `Classical.choice` and `Quot.sound`: there is no `sorry` and there are no extra axioms.
 
+It also contains **Gauss's Eureka theorem** (1796), that every natural number is a sum of three triangular numbers, as a corollary:
+
+```lean
+theorem Nat.sum_three_triangular (n : ℕ) :
+    ∃ a b c : ℕ, a * (a + 1) / 2 + b * (b + 1) / 2 + c * (c + 1) / 2 = n
+```
+
+Why: 8n + 3 is a sum of three squares; a sum of three squares that is 3 mod 8 has all three odd; and (2a + 1)² = 8·(a(a + 1)/2) + 1.
+
 ## The proof
 
 It follows Chapter 1 of M. B. Nathanson, *Additive Number Theory: The Classical Bases* (Springer, GTM 164, 1996):
@@ -18,7 +27,7 @@ It follows Chapter 1 of M. B. Nathanson, *Additive Number Theory: The Classical 
 3. If x² + d = y(dn − 1) with d ≥ 1 and n ≥ 2, the form with matrix (y x 1; x dn−1 0; 1 0 n) has determinant 1 and takes the value n (Lemma 1.7).
 4. Dirichlet's theorem on primes in arithmetic progressions and quadratic reciprocity for the Jacobi symbol supply such x, y, d for n ≡ 2 (mod 4) and n ≡ 1, 3, 5 (mod 8) (Lemmas 1.8 and 1.9). Both theorems come from Mathlib.
 
-Everything is in `ThreeSquares/SumThreeSquares.lean`, about 880 lines. The forms and 3 × 3 matrices are written out coefficient by coefficient, so every identity is a polynomial equation closed by `ring` or `linear_combination`.
+The three-square theorem is in `ThreeSquares/SumThreeSquares.lean`, about 880 lines; Eureka is in `ThreeSquares/Triangular.lean`. The forms and 3 × 3 matrices are written out coefficient by coefficient, so every identity is a polynomial equation closed by `ring` or `linear_combination`.
 
 ## Building
 
